@@ -2,6 +2,8 @@
 {
   environment.systemPackages = with pkgs; [
     # AUTO-INSTALL
+    warp
+    warp
     element-desktop
     obs-studio
     cloudflared
