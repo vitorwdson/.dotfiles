@@ -12,7 +12,7 @@
     kdePackages.kde-cli-tools
     libxml2 libxslt
     lsof
-    opencode
+    opencode # v2 via pkgs/opencode2-overlay.nix
     file
     cairo
     melonds

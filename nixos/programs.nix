@@ -64,7 +64,7 @@ in
 		nodejs
 		yarn
 		pnpm
-		go_1_25
+		go
 		python314
 		uv
 		jdk
