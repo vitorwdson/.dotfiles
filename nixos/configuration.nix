@@ -15,6 +15,7 @@
       ./auto-pkgs.nix
       ./samba.nix
       ./audio.nix
+      ./sshd.nix
     ];
 
   # opencode v2 from upstream's v2 branch nix files (nixpkgs still has v1.x).
