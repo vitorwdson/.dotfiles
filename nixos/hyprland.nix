@@ -24,6 +24,10 @@ in
         extraPackages = [ pkgs.kdePackages.qt5compat ];
       };
       defaultSession = "hyprland-uwsm";
+      autoLogin = {
+        enable = true;
+        user = "vitorwdson";
+      };
     };
     libinput.enable = true;
     xserver.enable = true;
@@ -45,6 +49,7 @@ in
     networkmanagerapplet
 
     tokyo-night-sddm
+    sunshine
   ];
 
   services.udisks2.enable = true;

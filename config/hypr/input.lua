@@ -74,6 +74,10 @@ hl.config({
   },
 })
 
+hl.config({
+  ["input.touchpad.disable_while_typing"] = false,
+})
+
 -- Scroll nicely in the terminal.
 o.window("(Alacritty|kitty)", { scroll_touchpad = 1.5 })
 -- foot only applies its scrollback multiplier to wheel clicks, not precise touchpad scrolling.

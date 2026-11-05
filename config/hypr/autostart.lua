@@ -10,4 +10,7 @@ hl.on("hyprland.start", function()
 
   -- Run post-boot hooks after startup config has loaded.
   hl.exec_cmd("sleep 2 && omarchy-hook post-boot")
+
+  -- Sunshine
+  hl.exec_cmd("sunshine")
 end)
