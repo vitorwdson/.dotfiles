@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import qs.Commons
 import qs.Ui
+import qs.Commons as Commons
 
 // Native replacement for waybar's swaync bell: subscribes to swaync's waybar
 // stream so the bell reacts the same tick a notification arrives or DND
@@ -76,7 +77,7 @@ BarWidget {
   Rectangle {
     id: bellDot
     visible: parent.visible && root.hasNotifications
-    color: Color.urgent
+    color: Commons.Color.urgent
     radius: width / 2
     width: Style.spaceReal(6)
     height: Style.spaceReal(6)

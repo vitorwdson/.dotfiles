@@ -7,6 +7,7 @@ import QtQuick.Layouts
 import qs.Commons
 import qs.Ui
 import "BarModel.js" as BarModel
+import qs.Commons as Commons
 
 Item {
   id: root
@@ -71,14 +72,14 @@ Item {
   property string fontFamily: Style.font.family
   // Bound to the central Color singleton so the bar tracks shell.toml's
   // [bar] section. Property names kept for the rest of this file's bindings.
-  property color themeForeground: Color.bar.text
-  property color themeContrastForeground: Color.background
-  property color transparentForeground: Color.bar.text
+  property color themeForeground: Commons.Color.bar.text
+  property color themeContrastForeground: Commons.Color.background
+  property color transparentForeground: Commons.Color.bar.text
   property color foreground: themeForeground
   property color barForeground: useTransparentForeground ? transparentForeground : themeForeground
   property bool foregroundAnimationEnabled: true
-  property color background: Color.bar.background
-  property color urgent: Color.bar.active
+  property color background: Commons.Color.bar.background
+  property color urgent: Commons.Color.bar.active
 
   Behavior on barForeground { enabled: root.foregroundAnimationEnabled; ColorAnimation { duration: 420; easing.type: Easing.InOutCubic } }
   Behavior on background { ColorAnimation { duration: 420; easing.type: Easing.InOutCubic } }
@@ -1333,8 +1334,8 @@ Item {
         id: tooltipBubble
         implicitWidth: tooltipLabel.implicitWidth + 20
         implicitHeight: tooltipLabel.implicitHeight + 14
-        color: Color.tooltip.background
-        borderSpec: Border.surfaceSpec("tooltip", "border", Color.tooltip.border, 1)
+        color: Commons.Color.tooltip.background
+        borderSpec: Border.surfaceSpec("tooltip", "border", Commons.Color.tooltip.border, 1)
         radius: Style.cornerRadius
 
         Text {
@@ -1342,7 +1343,7 @@ Item {
           textFormat: Text.PlainText
           anchors.centerIn: parent
           text: root.tooltipText
-          color: Color.tooltip.text
+          color: Commons.Color.tooltip.text
           font.family: root.fontFamily
           font.pixelSize: Style.font.body
           horizontalAlignment: Text.AlignHCenter
@@ -1461,7 +1462,7 @@ Item {
       y: targetRect ? Math.round(targetRect.y) : 0
       width: targetRect ? targetRect.width : 0
       height: targetRect ? targetRect.height : 0
-      color: Color.accent
+      color: Commons.Color.accent
       radius: Math.min(width, height) / 2
     }
   }
@@ -1576,7 +1577,7 @@ Item {
           anchors.verticalCenter: parent.verticalCenter
           height: parent.height - Style.space(2) * 2
           radius: height / 2
-          color: Color.bar.pill
+          color: Commons.Color.bar.pill
         }
 
         ModuleList {
@@ -1646,7 +1647,7 @@ Item {
           anchors.horizontalCenter: parent.horizontalCenter
           width: parent.width - Style.space(2) * 2
           radius: width / 2
-          color: Color.bar.pill
+          color: Commons.Color.bar.pill
         }
 
         ModuleList {
@@ -1864,7 +1865,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             height: parent.height - Style.space(2) * 2
             radius: height / 2
-            color: Color.bar.pill
+            color: Commons.Color.bar.pill
           }
         }
 
@@ -1952,7 +1953,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             width: parent.width - Style.space(2) * 2
             radius: width / 2
-            color: Color.bar.pill
+            color: Commons.Color.bar.pill
           }
         }
 
@@ -2107,7 +2108,7 @@ Item {
 
       visible: opacity > 0
       opacity: slot.panelOpen && !slot.dragSource ? 0.9 : 0
-      color: Color.accent
+      color: Commons.Color.accent
       radius: Math.min(width, height) / 2
       width: root.vertical ? Style.space(2) : slot.panelIndicatorExtent
       height: root.vertical ? slot.panelIndicatorExtent : Style.space(2)
