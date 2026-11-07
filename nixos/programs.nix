@@ -254,6 +254,10 @@ in
 	programs.appimage = {
 		enable = true;
 		binfmt = true;
+		# lichii bundles libgcrypt but not libgpg-error; gamemode for libgamemode.so
+		package = pkgs.appimage-run.override {
+			extraPkgs = pkgs: [ pkgs.libgpg-error pkgs.gamemode ];
+		};
 	};
 	# Replacement for the removed security.unprivilegedUsernsClone option;
 	# > 0 enables unprivileged user namespaces (needed by AppImage runtimes).
