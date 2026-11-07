@@ -19,8 +19,16 @@ local SCRATCHPAD = "special:scratchpad"
 -- from while misc.initial_workspace_tracking is on, and looknfeel turns it off.
 -- Omarchy ships without a default agent, and omarchy-agent exits without
 -- opening anything when none is set, so until one is picked this just opens an
--- empty console.
-local seed = "[workspace special:scratchpad silent] omarchy-agent"
+-- empty console. Driven by workspace.created rather than the deprecated
+-- on_created_empty rule; is_empty skips workspaces created by moving a window
+-- in (Super+Alt+S).
+local function seed(ws)
+  if ws and ws.name == SCRATCHPAD and ws.is_empty then
+    hl.exec_cmd("omarchy-agent", { workspace = SCRATCHPAD .. " silent" })
+  end
+end
+
+hl.on("workspace.created", seed)
 
 -- Dimming only applies while a special workspace is open, so the console gets
 -- its separation from the workspace underneath without costing anything the
@@ -55,8 +63,6 @@ local function cover(side, bottom)
     -- open, and the active border reads as a stray frame around a panel that
     -- is already set apart by the dimming behind it.
     no_border = true,
-
-    on_created_empty = seed,
   })
 
   return true
