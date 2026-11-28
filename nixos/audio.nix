@@ -9,6 +9,19 @@
     pulse.enable = true;
     jack.enable = true;
     wireplumber.enable = true;
+
+    # Keep the JBL USB adapter open when idle. Suspending it cuts off the
+    # first 1-2s of audio, which swallows short notification sounds.
+    wireplumber.extraConfig."51-jbl-no-suspend" = {
+      "monitor.alsa.rules" = [
+        {
+          matches = [ { "node.name" = "~alsa_output.usb-JBL_JBL_Quantum_300.*"; } ];
+          actions.update-props = {
+            "session.suspend-timeout-seconds" = 0; # never suspend this sink
+          };
+        }
+      ];
+    };
     
     # Global low-latency defaults for native JACK clients
     extraConfig.pipewire."92-low-latency" = {
