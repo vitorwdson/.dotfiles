@@ -15,10 +15,9 @@
         },
         {
           "id": "omarchy.clock",
-          "format": "ddd d MMM HH:mm",
+          "format": "ddd d MMM h:mm AP",
           "formatAlt": "d MMMM 'W'ww yyyy",
-          "verticalFormat": "HH\n—\nmm",
-          "locked": true
+          "verticalFormat": "HH\n—\nmm"
         },
         {
           "id": "omarchy.keyboard-layout",
