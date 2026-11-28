@@ -18,11 +18,6 @@
       ./sshd.nix
     ];
 
-  # opencode v2 from upstream's v2 branch nix files (nixpkgs still has v1.x).
-  nixpkgs.overlays = [
-    (import ./pkgs/opencode2-overlay.nix)
-  ];
-
   # Use the systemd-boot EFI boot loader.
   # boot.loader.systemd-boot.enable = true;
   # boot.loader.efi.canTouchEfiVariables = true;
@@ -150,4 +145,3 @@
   system.stateVersion = "24.05"; # Did you read the comment?
 
 }
-
