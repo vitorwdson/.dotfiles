@@ -62,7 +62,7 @@
   "notification-visibility": {
     "suppress-media": {
       "state": "muted",
-      "app-name": "^(Spotify|spotify|Firefox|firefox|Chromium|chromium|YouTube|mpv)$"
+      "app-name": "^(Spotify|spotify|YouTube|mpv)$"
     }
   }
 }
