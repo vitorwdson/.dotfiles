@@ -5,7 +5,10 @@
 -- stop the others from loading.
 
 ------------------------- MONITORS -------------------------
-hl.monitor({ output = "", mode = "1920x1080@75", position = "auto", scale = 1 })
+-- Desktop LG monitor: force its 75 Hz mode (matched by name, not port)
+hl.monitor({ output = "desc:LG Electronics LG FULL HD", mode = "1920x1080@75", position = "auto", scale = 1 })
+-- Anything else (laptop panel, external monitors): native mode
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
 ------------------------- BOOTSTRAP ------------------------
 -- Wipes omarchy/hypr/theme modules so reloads pick up file changes and adds
