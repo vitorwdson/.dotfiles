@@ -49,7 +49,6 @@ in
     networkmanagerapplet
 
     tokyo-night-sddm
-    sunshine
   ];
 
   services.udisks2.enable = true;

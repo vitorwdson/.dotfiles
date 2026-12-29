@@ -54,6 +54,11 @@ install_config "$SCRIPT_DIR/.tmux-sessionizer" ""
 
 if [ -d "/etc/nixos" ]; then
     sudo ln -s $SCRIPT_DIR/nixos/configuration.nix /etc/nixos/configuration.nix
+    if [ ! -f /etc/nixos/local.nix ]; then
+        echo '{ ... }: { }' | sudo tee /etc/nixos/local.nix > /dev/null
+        echo "Created /etc/nixos/local.nix (everything optional is off)."
+    fi
+    echo "Optional switches for /etc/nixos/local.nix: dotfiles.gaming.enable, dotfiles.audio.enable, dotfiles.samba.enable, dotfiles.extraVms.enable"
 elif [ -f "/etc/arch-release" ]; then
     echo ""
     read -p "Do you wish to install yay and some core packages? (y/N): " confirm

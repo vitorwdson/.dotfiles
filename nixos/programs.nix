@@ -27,7 +27,6 @@ in
 		socat
 		lsd
 		fd
-		vesktop
 		spotify
 		pamixer
 		keychain
@@ -38,16 +37,7 @@ in
 		nix-search-cli
 		direnv
 
-		gamemode
-		gamescope
-		mangohud
 		ripgrep
-		# stable.heroic
-		# lutris
-		wine
-		winetricks
-		prismlauncher
-		mcaselector
 
 		neovim
 		wget
@@ -90,7 +80,6 @@ in
 		openssl
 		pavucontrol
 		picom
-		protonup-ng
 		qemu
 		sxhkd
 		st
@@ -189,13 +178,6 @@ in
 	];
 
 
-	# Steam
-	programs.steam = {
-		enable = true;
-		remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
-		dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
-	};
-
 	# Zsh
 	programs.zsh.enable = true;
 	users.defaultUserShell = pkgs.zsh;
@@ -226,8 +208,6 @@ in
 		port = 6379;
 	};
 
-	# Waidroid
-	virtualisation.waydroid.enable = true;
 
 	# Docker
 	virtualisation.docker = {

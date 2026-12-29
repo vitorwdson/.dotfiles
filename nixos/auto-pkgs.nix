@@ -3,15 +3,12 @@
   environment.systemPackages = with pkgs; [
     # AUTO-INSTALL
     exfatprogs
-    bottles
     ethtool
-    godot
     warp
     warp
     element-desktop
     obs-studio
     cloudflared
-    discord
     kdePackages.kde-cli-tools
     libxml2 libxslt
     lsof
@@ -19,10 +16,7 @@
     claude-code
     file
     cairo
-    melonds
-    mgba
     mpv
-    xclicker
     lazygit
     basedpyright
     tree-sitter
@@ -31,7 +25,6 @@
     stylua
     vscode-langservers-extracted
     nss
-    ftb-app
     kdePackages.kdenlive
     ffmpeg-full
     virtiofsd
@@ -39,11 +32,8 @@
     # bottles
     rar
     rustup
-    amdgpu_top
     lshw
     vulkan-tools virtualgl
-    virtualboxKvm
-    corectrl
     yt-dlp
     komikku
     foot

@@ -1,14 +1,26 @@
-{ pkgs, ... }:
+{ lib, pkgs, config, ... }:
 
 {
-  # 1. Sound Server: PipeWire with JACK/PulseAudio support
+  options.dotfiles.audio.enable = lib.mkEnableOption "low-latency pro-audio setup (DAWs, plugins, zen kernel, performance governor)";
+
+  config = lib.mkMerge [
+  # Basic sound, always on
+  {
   services.pipewire = {
     enable = true;
     alsa.enable = true;
-    alsa.support32Bit = true; # Required for yabridge/wine VST bridging
     pulse.enable = true;
     jack.enable = true;
     wireplumber.enable = true;
+  };
+  # RTKit handles real-time privileges via D-Bus/Polkit.
+  security.rtkit.enable = true;
+  }
+
+  # Pro-audio setup
+  (lib.mkIf config.dotfiles.audio.enable {
+  services.pipewire = {
+    alsa.support32Bit = true; # Required for yabridge/wine VST bridging
 
     # Keep the JBL USB adapter open when idle. Suspending it cuts off the
     # first 1-2s of audio, which swallows short notification sounds.
@@ -44,8 +56,6 @@
   };
 
   # 2. Real-time Scheduling
-  # RTKit handles real-time privileges via D-Bus/Polkit.
-  security.rtkit.enable = true;
   
   # Critical: Allow unlimited memlock for real-time audio buffers
   security.pam.loginLimits = [
@@ -69,9 +79,6 @@
 
   powerManagement.cpuFreqGovernor = "performance";
   
-  # GameMode can elevate priorities for real-time audio applications
-  programs.gamemode.enable = true;
-
   # 4. Plugin Search Paths (Crucial for NixOS DAWs)
   # Use sessionVariables for GUI apps launched from DE menu
   environment.sessionVariables = let
@@ -127,5 +134,6 @@
     yabridgectl
     wineWow64Packages.stable  # Use wineWow64Packages, as wineWowPackages is deprecated
   ];
+  })
+  ];
 }
-

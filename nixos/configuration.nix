@@ -16,6 +16,11 @@
       ./samba.nix
       ./audio.nix
       ./sshd.nix
+      ./nix-store.nix
+      ./gaming.nix
+      ./extra-vms.nix
+      # Per-machine switches (dotfiles.gaming.enable, etc.); not tracked in git.
+      /etc/nixos/local.nix
     ];
 
   # Use the systemd-boot EFI boot loader.

@@ -1,5 +1,8 @@
-{ inputs, pkgs, config, username, greeter, ... }:
+{ lib, pkgs, config, ... }:
 {
+  options.dotfiles.samba.enable = lib.mkEnableOption "Samba/WSDD file sharing";
+
+  config = lib.mkIf config.dotfiles.samba.enable {
     services.samba = {
         enable = true;
         # securityType = "user";
@@ -38,6 +41,5 @@
 
     networking.firewall.enable = true;
     networking.firewall.allowPing = true;
+  };
 }
-
-

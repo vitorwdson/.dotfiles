@@ -7,26 +7,31 @@ fi
 
 config_file=$(readlink -f /etc/nixos/configuration.nix)
 config_dir=$(dirname $config_file)
-nix_install_file="$config_dir/auto-pkgs.nix"
+target="auto-pkgs.nix"
+if [[ "$1" == "--gaming" ]]; then
+    target="gaming.nix"
+    shift
+fi
+nix_install_file="$config_dir/$target"
 
 if [[ ! -f "$nix_install_file" ]]; then
-    echo "auto-pkg.nix not found"
+    echo "$target not found"
     exit
 fi
 
 tmp_dir="/tmp/nix-install-cache"
-tmp_file="$tmp_dir/nix-install.nix"
+tmp_file="$tmp_dir/$target"
 
 mkdir -p $tmp_dir
 cp $nix_install_file $tmp_file
 
 pkgs="$@"
-sed -i -e "s/\\(    # AUTO-INSTALL\\)/\\1\n    $pkgs/" $nix_install_file
+sed -i -e "s/\\( *# AUTO-INSTALL\\)/\\1\n      $pkgs/" $nix_install_file
 
 sudo nixos-rebuild switch
 if [[ "$?" -ne "0" ]]; then 
     cp $tmp_file $nix_install_file
-    echo "reverted nix-install.nix"
+    echo "reverted $target"
     exit
 fi
 
