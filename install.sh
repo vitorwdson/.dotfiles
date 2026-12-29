@@ -58,7 +58,11 @@ if [ -d "/etc/nixos" ]; then
         echo '{ ... }: { }' | sudo tee /etc/nixos/local.nix > /dev/null
         echo "Created /etc/nixos/local.nix (everything optional is off)."
     fi
-    echo "Optional switches for /etc/nixos/local.nix: dotfiles.gaming.enable, dotfiles.audio.enable, dotfiles.samba.enable, dotfiles.extraVms.enable"
+    echo "Optional switches for /etc/nixos/local.nix: dotfiles.gaming.enable, dotfiles.audio.enable, dotfiles.samba.enable, dotfiles.extraVms.enable, dotfiles.wireguard.*"
+    echo "WireGuard: create /etc/wireguard/wg0.key (root-only), then set dotfiles.wireguard.{enable,address,peer} in local.nix:"
+    echo "  sudo mkdir -p /etc/wireguard && sudo chmod 700 /etc/wireguard"
+    echo "  nix-shell -p wireguard-tools --run 'wg genkey' | sudo tee /etc/wireguard/wg0.key >/dev/null && sudo chmod 600 /etc/wireguard/wg0.key"
+    echo "  sudo cat /etc/wireguard/wg0.key | nix-shell -p wireguard-tools --run 'wg pubkey'   # public key to add on the server"
 elif [ -f "/etc/arch-release" ]; then
     echo ""
     read -p "Do you wish to install yay and some core packages? (y/N): " confirm

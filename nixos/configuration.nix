@@ -19,6 +19,7 @@
       ./nix-store.nix
       ./gaming.nix
       ./extra-vms.nix
+      ./wireguard.nix
       # Per-machine switches (dotfiles.gaming.enable, etc.); not tracked in git.
       /etc/nixos/local.nix
     ];
