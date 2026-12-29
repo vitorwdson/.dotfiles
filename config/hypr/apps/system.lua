@@ -33,6 +33,10 @@ o.window("omacalc", { float = true })
 
 -- Fullscreen screensaver.
 o.window("org.omarchy.screensaver", { fullscreen = true })
+-- Keyring / SSH passphrase dialogs
+o.window("gcr-prompter", { float = true })
+o.window("gcr-prompter", { center = true })
+
 o.window("org.omarchy.screensaver", { float = true })
 o.window("org.omarchy.screensaver", { animation = "slide" })
 

@@ -67,6 +67,9 @@ in
   # auto-login it stays locked and prompts once per boot.
   services.gnome.gnome-keyring.enable = true;
   services.gnome.gcr-ssh-agent.enable = true;
+  # gcr-ssh-agent and gnome-keyring ask this D-Bus service for passphrase dialogs.
+  # GNOME's shell provides it; under Hyprland gcr_3's gcr-prompter must.
+  services.dbus.packages = [ pkgs.gcr_3 ];
   security.pam.services.sddm.enableGnomeKeyring = true;
   };
 }
