@@ -58,7 +58,7 @@ if [ -d "/etc/nixos" ]; then
         echo '{ ... }: { }' | sudo tee /etc/nixos/local.nix > /dev/null
         echo "Created /etc/nixos/local.nix (everything optional is off)."
     fi
-    echo "Optional switches for /etc/nixos/local.nix: dotfiles.gaming.enable, dotfiles.audio.enable, dotfiles.samba.enable, dotfiles.extraVms.enable, dotfiles.wireguard.*"
+    echo "Optional switches for /etc/nixos/local.nix: dotfiles.gaming.enable, dotfiles.audio.enable, dotfiles.samba.enable, dotfiles.extraVms.enable, dotfiles.autoLogin.enable, dotfiles.wireguard.*"
     echo "WireGuard: create /etc/wireguard/wg0.key (root-only), then set dotfiles.wireguard.{enable,address,peer} in local.nix:"
     echo "  sudo mkdir -p /etc/wireguard && sudo chmod 700 /etc/wireguard"
     echo "  nix-shell -p wireguard-tools --run 'wg genkey' | sudo tee /etc/wireguard/wg0.key >/dev/null && sudo chmod 600 /etc/wireguard/wg0.key"

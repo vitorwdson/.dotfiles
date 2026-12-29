@@ -1,9 +1,12 @@
-{ inputs, pkgs, config, username, greeter, ... }:
+{ inputs, pkgs, config, lib, username, greeter, ... }:
 let
   tokyo-night-sddm = pkgs.libsForQt5.callPackage ./pkgs/tokyo-night-sddm.nix { };
   stable = import <nixos-stable> { config = { allowUnfree = true; }; };
 in
 {
+  options.dotfiles.autoLogin.enable = lib.mkEnableOption "automatic login at SDDM (keyring stays locked)";
+
+  config = {
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
@@ -27,7 +30,7 @@ in
         extraPackages = [ pkgs.kdePackages.qt5compat ];
       };
       defaultSession = "hyprland-uwsm";
-      autoLogin = {
+      autoLogin = lib.mkIf config.dotfiles.autoLogin.enable {
         enable = true;
         user = "vitorwdson";
       };
@@ -54,9 +57,16 @@ in
     networkmanagerapplet
 
     tokyo-night-sddm
+    seahorse # keyring manager
   ];
 
   services.udisks2.enable = true;
   security.polkit.enable = true;
-}
 
+  # Keyring + SSH agent (gcr). SDDM's password login unlocks the keyring; with
+  # auto-login it stays locked and prompts once per boot.
+  services.gnome.gnome-keyring.enable = true;
+  services.gnome.gcr-ssh-agent.enable = true;
+  security.pam.services.sddm.enableGnomeKeyring = true;
+  };
+}

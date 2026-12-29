@@ -30,7 +30,6 @@ in
 		ncdu
 		spotify
 		pamixer
-		keychain
 		libreoffice-qt
 		chromium
 		chromedriver

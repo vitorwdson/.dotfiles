@@ -115,7 +115,7 @@
   programs.mtr.enable = true;
   programs.gnupg.agent = {
     enable = true;
-    enableSSHSupport = true;
+    enableSSHSupport = false; # gcr-ssh-agent (hyprland.nix) is the SSH agent
   };
 
   # Enable linking dynamic libraries
