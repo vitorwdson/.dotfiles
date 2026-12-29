@@ -62,6 +62,9 @@ in
     inotify-tools
     socat
     ydotool
+    wtype # clipboard paste / emoji insert
+    libnotify # notify-send
+    ddcutil # external monitor brightness
     power-profiles-daemon
 
     # Launcher / terminal integration
@@ -89,6 +92,10 @@ in
   ];
 
   xdg.portal.enable = true;
+
+  # ddcutil needs /dev/i2c-* access
+  hardware.i2c.enable = true;
+  users.users.vitorwdson.extraGroups = [ "i2c" ];
 
   services.power-profiles-daemon.enable = true;
 }

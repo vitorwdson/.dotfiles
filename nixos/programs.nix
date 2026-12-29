@@ -27,6 +27,7 @@ in
 		socat
 		lsd
 		fd
+		ncdu
 		spotify
 		pamixer
 		keychain
