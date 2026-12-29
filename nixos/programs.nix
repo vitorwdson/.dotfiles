@@ -31,7 +31,7 @@ in
 		spotify
 		pamixer
 		keychain
-		# libreoffice-qt6-fresh
+		libreoffice-qt
 		chromium
 		chromedriver
 		nurl
