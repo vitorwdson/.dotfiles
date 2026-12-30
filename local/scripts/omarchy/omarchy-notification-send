@@ -147,8 +147,7 @@ critical) urgency_byte=2 ;;
 esac
 
 # a{sv} hints, as busctl triples (key, variant type, value). urgency is a byte;
-# the rest are strings. The click command rides here as omarchy-exec-argv, built
-# only from --exec below.
+# the rest are strings.
 hints=(urgency y "$urgency_byte")
 
 if [[ -n $glyph ]]; then
@@ -173,10 +172,27 @@ if ((exec_present)); then
     echo "Write:  --exec ${exec_args[0]}" >&2
     exit 1
   fi
-  # NUL-delimit into jq so every byte survives as data: jq's own --args would eat
-  # a bare "--", and a newline in an arg must not split the vector.
-  exec_argv_json=$(printf '%s\0' "${exec_args[@]}" | jq -Rsc 'split("\u0000")[:-1]')
-  hints+=(omarchy-exec-argv s "$exec_argv_json")
+  if ((print_id)); then
+    echo "--print-id cannot be combined with --exec" >&2
+    exit 1
+  fi
+
+  # swaync runs a click command only through a real notification action, and
+  # notify-send has to stay running to receive it, so it waits in the background.
+  # "default" is a click on the toast; "open" is the visible button, which is
+  # also what `swaync-client --action 0` invokes.
+  send_args=(--app-name="$app_name" --urgency="$urgency" --action=default=Open --action=open=Open)
+  [[ -n $glyph ]] && send_args+=(--hint="string:omarchy-glyph:$glyph")
+  [[ -n $image ]] && send_args+=(--hint="string:image-path:$image")
+  [[ -n $app_icon ]] && send_args+=(--icon="$app_icon")
+  ((replaces_id > 0)) && send_args+=(--replace-id="$replaces_id")
+  ((expire_timeout >= 0)) && send_args+=(--expire-time="$expire_timeout")
+
+  (
+    action=$(notify-send "${send_args[@]}" -- "$headline" "$description")
+    [[ -n $action ]] && exec "${exec_args[@]}"
+  ) </dev/null >/dev/null 2>&1 &
+  exit 0
 fi
 
 hint_count=$((${#hints[@]} / 3))
@@ -186,8 +202,7 @@ hint_count=$((${#hints[@]} / 3))
 # `--hint=…` or `-rf` as options or hints; busctl takes each value as one typed
 # D-Bus parameter instead, and the leading `--` keeps a dash-leading value
 # (headline, description, a negative timeout) positional rather than a busctl
-# option. So the summary and body are strings that can never become a hint, and
-# omarchy-exec-argv is set only from --exec.
+# option. So the summary and body are strings that can never become a hint.
 #
 # Signature susssasa{sv}i: app_name, replaces_id, app_icon, summary, body,
 # actions (empty), hints, expire_timeout. replaces_id (from -r) updates a toast

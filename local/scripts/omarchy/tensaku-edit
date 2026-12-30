@@ -1,0 +1,7 @@
+#!/run/current-system/sw/bin/bash
+
+# omarchy:summary=Annotate an image (satty stands in for omarchy's tensaku)
+# omarchy:args=<image-path>
+# omarchy:hidden=true
+
+exec satty --filename "$1" --output-filename "$1" --copy-command wl-copy

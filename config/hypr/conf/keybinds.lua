@@ -84,6 +84,9 @@ hl.bind("PRINT", hl.dsp.exec_cmd("omarchy-capture-screenshot region"))
 -- clipboard by default; these reproduce the old full-monitor shortcut.
 hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("omarchy-capture-screenshot fullscreen"))
 
+-- Run the latest notification's action (e.g. edit the screenshot just taken)
+hl.bind(mainMod .. " + ALT + comma", hl.dsp.exec_cmd("swaync-client --action 0"))
+
 ------------------------- MEDIA KEYS -----------------------
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"))
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"))
