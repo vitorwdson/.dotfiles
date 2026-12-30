@@ -7,3 +7,6 @@ config/swaync/style.css
 # Nix build outputs (nix-build / nix-instantiate with default output link)
 result
 result-*
+
+# Machine-local font choice written by omarchy-font-set
+config/fontconfig/fonts.conf
