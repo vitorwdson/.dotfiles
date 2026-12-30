@@ -28,6 +28,10 @@ in
         autoNumlock = true;
         theme = "tokyo-night-sddm";
         extraPackages = [ pkgs.kdePackages.qt5compat ];
+        # tokyo-night-sddm was written for Qt 5's default "Basic" controls
+        # style. On the Qt 6 greeter the Linux default is Fusion, which draws
+        # an opaque box behind the user icon (an unstyled disabled Button).
+        settings.General.GreeterEnvironment = "QT_QUICK_CONTROLS_STYLE=Basic";
       };
       defaultSession = "hyprland-uwsm";
       autoLogin = lib.mkIf config.dotfiles.autoLogin.enable {
