@@ -58,7 +58,10 @@ if [ -d "/etc/nixos" ]; then
         echo '{ ... }: { }' | sudo tee /etc/nixos/local.nix > /dev/null
         echo "Created /etc/nixos/local.nix (everything optional is off)."
     fi
-    echo "Optional switches for /etc/nixos/local.nix: dotfiles.gaming.enable, dotfiles.audio.enable, dotfiles.samba.enable, dotfiles.extraVms.enable, dotfiles.autoLogin.enable, dotfiles.wireguard.*"
+    if [ ! -d /sys/firmware/efi ]; then
+        echo "This machine boots in legacy BIOS mode: set dotfiles.boot.biosDevice = \"/dev/disk/by-id/<disk>\"; in /etc/nixos/local.nix (GRUB goes into that disk's MBR)."
+    fi
+    echo "Optional switches for /etc/nixos/local.nix: dotfiles.boot.biosDevice, dotfiles.gaming.enable, dotfiles.audio.enable, dotfiles.samba.enable, dotfiles.extraVms.enable, dotfiles.autoLogin.enable, dotfiles.wireguard.*"
     echo "WireGuard: create /etc/wireguard/wg0.key (root-only), then set dotfiles.wireguard.{enable,address,peer} in local.nix:"
     echo "  sudo mkdir -p /etc/wireguard && sudo chmod 700 /etc/wireguard"
     echo "  nix-shell -p wireguard-tools --run 'wg genkey' | sudo tee /etc/wireguard/wg0.key >/dev/null && sudo chmod 600 /etc/wireguard/wg0.key"

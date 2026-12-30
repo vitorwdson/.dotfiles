@@ -8,6 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       /etc/nixos/hardware-configuration.nix
+      ./boot.nix
       ./hyprland.nix
       ./omarchy.nix
       ./programs.nix
@@ -24,35 +25,7 @@
       /etc/nixos/local.nix
     ];
 
-  # Use the systemd-boot EFI boot loader.
-  # boot.loader.systemd-boot.enable = true;
-  # boot.loader.efi.canTouchEfiVariables = true;
-
-  # Use the GRUB 2 boot loader.
-  boot.loader = {
-    timeout = 10;
-
-    efi = {
-      efiSysMountPoint = "/boot";
-    };
-
-    grub = {
-      enable = true;
-      efiSupport = true;
-      efiInstallAsRemovable = true; # Otherwise /boot/EFI/BOOT/BOOTX64.EFI isn't generated
-      devices = ["nodev"];
-      useOSProber = true;
-      extraEntriesBeforeNixOS = false;
-      extraEntries = ''
-        menuentry "Reboot" {
-          reboot
-        }
-        menuentry "Poweroff" {
-          halt
-        }
-      '';
-    };
-  };
+  # Bootloader (GRUB, EFI or BIOS per machine): see ./boot.nix
 
   # networking.hostName = "nixos"; # Define your hostname.
   # Pick only one of the below networking options.
