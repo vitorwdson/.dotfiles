@@ -1,6 +1,9 @@
 config/nvim
 backup
 
+# Machine-local symlink to the current theme's swaync.css (omarchy-theme-set-swaync)
+config/swaync/style.css
+
 # Nix build outputs (nix-build / nix-instantiate with default output link)
 result
 result-*

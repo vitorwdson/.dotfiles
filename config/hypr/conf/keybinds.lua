@@ -91,3 +91,18 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"))
 hl.bind("XF86AudioMute",  hl.dsp.exec_cmd("pactl set-sink-mute @DEFAULT_SINK@ toggle"))
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("pamixer -i 5"))
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("pamixer -d 5"))
+
+------------------------- LAPTOP ---------------------------
+-- Ported from omarchy's bindings/media.lua + utilities.lua (those are skipped
+-- since _G.omarchy_default_bindings = false).
+local laptopKey = { locked = true, repeating = true }
+hl.bind("XF86MonBrightnessUp",           hl.dsp.exec_cmd("omarchy-brightness-display +5%"), laptopKey)
+hl.bind("XF86MonBrightnessDown",         hl.dsp.exec_cmd("omarchy-brightness-display 5%-"), laptopKey)
+hl.bind("SHIFT + XF86MonBrightnessUp",   hl.dsp.exec_cmd("omarchy-brightness-display 100%"), laptopKey)
+hl.bind("SHIFT + XF86MonBrightnessDown", hl.dsp.exec_cmd("omarchy-brightness-display 1%"), laptopKey)
+hl.bind("ALT + XF86MonBrightnessUp",     hl.dsp.exec_cmd("omarchy-brightness-display +1%"), laptopKey)
+hl.bind("ALT + XF86MonBrightnessDown",   hl.dsp.exec_cmd("omarchy-brightness-display 1%-"), laptopKey)
+
+-- Lid: lock on close (unless docked to an external display), reconcile monitors on open
+hl.bind("switch:on:Lid Switch",  hl.dsp.exec_cmd("omarchy-system-lid-close"), { locked = true })
+hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd("omarchy-hyprland-monitor-clamshell"), { locked = true })

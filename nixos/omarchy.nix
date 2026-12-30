@@ -9,7 +9,7 @@
 #   ~/.local/scripts/omarchy - omarchy-* runtime scripts (on PATH via zsh + uwsm env)
 #
 # Points the runtime at that tree and installs the commands those pieces call.
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 let
   # ttfx (terminal text effects, used by the screensaver) — not in nixpkgs.
@@ -31,7 +31,32 @@ in
 
   environment.sessionVariables = {
     OMARCHY_PATH = "$HOME/.config";
+    # The plain `gsettings` CLI (used by omarchy-theme-set-gnome) only finds
+    # schemas through XDG_DATA_DIRS; without these it fails with "No schemas
+    # installed" and color-scheme/icon-theme never reach dconf (or the portal
+    # that libadwaita apps like Nautilus read dark mode from).
+    XDG_DATA_DIRS = [
+      "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}"
+      "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
+    ];
+    XCURSOR_THEME = "breeze_cursors";
+    XCURSOR_SIZE = "24";
   };
+
+  # GNOME interface defaults (system dconf db). The user db wins, so
+  # omarchy-theme-set-gnome can still flip to light themes / other icons.
+  programs.dconf.enable = true;
+  programs.dconf.profiles.user.databases = [
+    {
+      settings."org/gnome/desktop/interface" = {
+        color-scheme = "prefer-dark";
+        gtk-theme = "Adwaita-dark";
+        icon-theme = "Yaru-red";
+        cursor-theme = "breeze_cursors";
+        cursor-size = lib.gvariant.mkInt32 24;
+      };
+    }
+  ];
 
   # uwsm sources ~/.config/uwsm/env.d/* (shipped from this repo as
   # config/uwsm/env.d/20-omarchy), which exports OMARCHY_PATH and the omarchy
@@ -84,6 +109,12 @@ in
     # org.gnome.desktop.interface icon-theme = breeze-dark.
     kdePackages.breeze-icons
 
+    # Icon themes named by each theme's icons.theme (Yaru-red, Yaru-blue, ...)
+    yaru-theme
+
+    # Cursor theme (breeze_cursors / Breeze_Light)
+    kdePackages.breeze
+
     # Thumbnail generators used by the theme background picker
     vips # vipsthumbnail
     ffmpegthumbnailer
@@ -98,4 +129,11 @@ in
   users.users.vitorwdson.extraGroups = [ "i2c" ];
 
   services.power-profiles-daemon.enable = true;
+
+  # Battery widget / low-battery warning / omarchy-battery-status (UPower)
+  services.upower.enable = true;
+
+  # Bar bluetooth widget + omarchy-bluetooth-* (bluez)
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
 }
