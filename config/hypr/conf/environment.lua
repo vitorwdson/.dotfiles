@@ -4,6 +4,7 @@
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct") -- for Qt apps
 hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR") .. "/gcr/ssh")
 hl.env("XCURSOR_THEME", "breeze_cursors") -- kdePackages.breeze (nixos/omarchy.nix)
+hl.env("OMARCHY_SCREENSHOT_DIR", os.getenv("HOME") .. "/Pictures/Screenshots") -- read by omarchy-capture-screenshot
 
 ------------------------- AUTOSTART (was exec-once) --------
 hl.on("hyprland.start", function()
