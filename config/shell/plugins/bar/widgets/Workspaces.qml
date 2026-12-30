@@ -71,6 +71,12 @@ BarWidget {
         readonly property bool focused: Hyprland.focusedWorkspace !== null && Hyprland.focusedWorkspace.id === modelData
 
         bar: root.bar
+        // Icons come from Symbols Nerd Font, which reserves each glyph's real
+        // width. In the monospace Nerd Font every icon reserves one cell and
+        // overflows to the right, so wide icons sit off-centre in their slot.
+        fontFamily: root.icons[modelData] !== undefined
+          ? "Symbols Nerd Font"
+          : (root.bar ? root.bar.fontFamily : Style.font.family)
         text: root.icons[modelData] !== undefined ? root.icons[modelData] : (modelData === 10 ? "0" : String(modelData))
         active: focused
         opacity: occupied || focused ? 1 : 0.5
