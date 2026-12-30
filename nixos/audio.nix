@@ -10,7 +10,8 @@
     enable = true;
     alsa.enable = true;
     pulse.enable = true;
-    jack.enable = true;
+    # No jack.enable: it's deprecated (sets a global LD_LIBRARY_PATH).
+    # JACK apps are wrapped with PipeWire's libjack below, or run via `pw-jack`.
     wireplumber.enable = true;
   };
   # RTKit handles real-time privileges via D-Bus/Polkit.
@@ -96,8 +97,22 @@
 
   # 5. Essential Packages
   nixpkgs.config.allowUnfree = true; # Required for REAPER, Tonelib, etc.
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages = let
+    # Point an app at PipeWire's libjack instead of jack2's, so it talks to
+    # PipeWire without a global LD_LIBRARY_PATH (same effect as `pw-jack app`).
+    withPwJack = pkg: pkgs.symlinkJoin {
+      name = "${pkg.name}-pw-jack";
+      paths = [ pkg ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        for f in $out/bin/*; do
+          wrapProgram "$f" --prefix LD_LIBRARY_PATH : ${pkgs.pipewire.jack}/lib
+        done
+      '';
+    };
+  in with pkgs; [
     # --- Utilities & Routing ---
+    pipewire.jack       # Provides `pw-jack` for running other JACK apps on PipeWire
     qpwgraph            # Visual patchbay for PipeWire
     pavucontrol         # Profile selection (Pro Audio mode)
     # pw-top              # Real-time CPU usage per audio node
@@ -106,14 +121,14 @@
     alsa-scarlett-gui   # Hardware mixer for Focusrite Scarlett (may require firmware)
 
     # --- DAWs ---
-    ardour
-    reaper
+    (withPwJack ardour)
+    (withPwJack reaper)
 
     # --- Plugin Hosts ---
-    carla               # Modular plugin host / pedalboard, supports Windows VST via yabridge
+    (withPwJack carla)  # Modular plugin host / pedalboard, supports Windows VST via yabridge
 
     # --- Standalone Guitar Processors ---
-    guitarix
+    (withPwJack guitarix)
 
     # --- Plugins (LV2/CLAP) ---
     neural-amp-modeler-lv2  # NAM: loads .nam files from https://tonehunt.org
@@ -127,7 +142,7 @@
 
     # --- Practice & Learning ---
     tuxguitar
-    hydrogen
+    (withPwJack hydrogen)
 
     # --- Windows VST Compatibility ---
     yabridge

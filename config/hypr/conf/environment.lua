@@ -2,7 +2,6 @@
 
 ------------------------- ENVIRONMENT ----------------------
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct") -- for Qt apps
-hl.env("LD_LIBRARY_PATH", "/run/current-system/sw/lib/pipewire")
 hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR") .. "/gcr/ssh")
 hl.env("XCURSOR_THEME", "breeze_cursors") -- kdePackages.breeze (nixos/omarchy.nix)
 
