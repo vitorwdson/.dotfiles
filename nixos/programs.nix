@@ -35,7 +35,6 @@ in
 		chromedriver
 		nurl
 		nix-search-cli
-		direnv
 
 		ripgrep
 
@@ -242,8 +241,12 @@ in
 			"${plugin}/share/tmux-plugins/current-pane-hostname";
 	};
 
-	# Lorri
-	services.lorri.enable = true;
+	# Direnv, with nix-direnv caching `use nix` / `use flake` environments
+	programs.direnv = {
+		enable = true;
+		nix-direnv.enable = true;
+		silent = true;
+	};
 
 	# Ydotool
 	programs.ydotool.enable = true;
