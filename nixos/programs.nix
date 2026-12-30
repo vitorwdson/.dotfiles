@@ -38,6 +38,7 @@ in
 
 		ripgrep
 
+		keymapp
 		neovim
 		wget
 		tmux
