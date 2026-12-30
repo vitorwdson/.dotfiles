@@ -224,6 +224,27 @@ in
 	users.groups.libvirtd.members = ["vitorwdson"];
 	virtualisation.spiceUSBRedirection.enable = true;
 
+	# Tmux plugins, linked to stable paths and loaded from config/tmux/tmux.conf
+	environment.etc = {
+		"tmux/plugins/catppuccin".source =
+			"${pkgs.tmuxPlugins.catppuccin}/share/tmux-plugins/catppuccin";
+		"tmux/plugins/current-pane-hostname".source =
+			let
+				plugin = pkgs.tmuxPlugins.mkTmuxPlugin {
+					pluginName = "current-pane-hostname";
+					version = "unstable-0a8a187";
+					rtpFilePath = "current_pane_hostname.tmux";
+					src = pkgs.fetchFromGitHub {
+						owner = "soyuka";
+						repo = "tmux-current-pane-hostname";
+						rev = "0a8a187afcdf258e32a6b014105c12d344b670a5";
+						hash = "sha256-t5jRUvwiwym6f7vfKD/D0Vu1UXpxRMCLNyBbY0nZciw=";
+					};
+				};
+			in
+			"${plugin}/share/tmux-plugins/current-pane-hostname";
+	};
+
 	# Lorri
 	services.lorri.enable = true;
 
