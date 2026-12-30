@@ -18,6 +18,33 @@ hl.monitor({
 -- Anything else (laptop panel, external monitors): native mode
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
+-- KVM docking: when the LG is connected (KVM switched to this machine), turn the
+-- laptop panel off so everything moves to the LG; when it disconnects, turn the
+-- panel back on. The re-enable can't be left to omarchy's monitor watcher: with
+-- the panel off and the LG gone, Hyprland's placeholder output counts as an
+-- "active external monitor", so its recovery skips the panel. omarchy-hw-laptop
+-- keeps this a no-op on the desktop, which shares this config.
+local function is_lg(mon)
+    return mon and mon.description and mon.description:find("LG Electronics LG FULL HD", 1, true)
+end
+local function lg_dock(mon)
+    if is_lg(mon) then
+        hl.exec_cmd("omarchy-hw-laptop && omarchy-hyprland-monitor-internal off")
+    end
+end
+hl.on("monitor.added", lg_dock)
+hl.on("monitor.removed", function(mon)
+    if is_lg(mon) then
+        hl.exec_cmd("omarchy-hw-laptop && omarchy-hyprland-monitor-internal on")
+    end
+end)
+-- Also cover logging in with the KVM already on the laptop
+hl.on("hyprland.start", function()
+    for _, mon in ipairs(hl.get_monitors()) do
+        lg_dock(mon)
+    end
+end)
+
 ------------------------- BOOTSTRAP ------------------------
 -- Wipes omarchy/hypr/theme modules so reloads pick up file changes and adds
 -- ~/.local/state, ~/.config and $OMARCHY_PATH to package.path.
@@ -36,3 +63,8 @@ require("hypr.conf.animations")
 require("hypr.conf.rules")
 require("hypr.conf.keybinds")
 require("hypr.conf.environment")
+
+------------------------- RUNTIME TOGGLES ------------------
+-- State written by omarchy scripts (clamshell / laptop-display toggle, etc.)
+-- under ~/.local/state/omarchy/toggles/hypr; must load last so it can override.
+require("hypr.toggles")

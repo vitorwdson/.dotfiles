@@ -128,6 +128,10 @@ hl.bind("SHIFT + XF86MonBrightnessDown", hl.dsp.exec_cmd("omarchy-brightness-dis
 hl.bind("ALT + XF86MonBrightnessUp",     hl.dsp.exec_cmd("omarchy-brightness-display +1%"), laptopKey)
 hl.bind("ALT + XF86MonBrightnessDown",   hl.dsp.exec_cmd("omarchy-brightness-display 1%-"), laptopKey)
 
+-- Laptop panel on/off while an external monitor is connected (its windows move
+-- to the external); re-enabled automatically if the external is unplugged
+hl.bind(mainMod .. " + CTRL + Delete", hl.dsp.exec_cmd("omarchy-hyprland-monitor-internal toggle"))
+
 -- Lid: lock on close (unless docked to an external display), reconcile monitors on open
 hl.bind("switch:on:Lid Switch",  hl.dsp.exec_cmd("omarchy-system-lid-close"), { locked = true })
 hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd("omarchy-hyprland-monitor-clamshell"), { locked = true })
