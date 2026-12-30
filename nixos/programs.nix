@@ -170,12 +170,9 @@ in
 		};
 	};
 
-	# Register omarchy's fontconfig directives (locale/emoji resolution rules)
-	fonts.fontconfig.confPackages = [
-		(pkgs.runCommand "omarchy-fontconfig" { } ''
-			install -D -m 444 ${../config/fontconfig/50-omarchy.conf} $out/share/fontconfig/conf.avail/50-omarchy.conf
-		'')
-	];
+	# omarchy's fontconfig rules (locale/emoji resolution) live in
+	# config/fontconfig/conf.d/50-omarchy.conf; ~/.config/fontconfig links to
+	# that dir and /etc/fonts/conf.d/50-user.conf loads its conf.d.
 
 
 	# Zsh
