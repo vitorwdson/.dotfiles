@@ -41,9 +41,10 @@ Here are some programs you might need to install and the (current) way to instal
 curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin
 ```
 
-- [Solaar](https://pwr-solaar.github.io/Solaar/installation):
+- [OpenLogi](https://openlogi.org/docs/installation): install the `.rpm` from the
+  [latest release](https://github.com/AprilNEA/OpenLogi/releases/latest), then:
 ```bash
-sudo dnf install solaar
+systemctl --user enable --now openlogi-agent.service
 ```
 
 ## Some other useful links:

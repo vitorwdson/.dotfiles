@@ -1,0 +1,16 @@
+schema_version = 11
+selected_device = "unit:d41d03e9"
+
+[app_settings]
+# Autostart is the NixOS-managed openlogi-agent unit (nixos/rules.nix). Left
+# on, the agent enables the unit itself and leaves symlinks to a pinned Nix
+# store path in ~/.config/systemd/user.
+launch_at_login = false
+
+# MX Vertical
+[devices."unit:d41d03e9"]
+dpi = 2400
+dpi_presets = [2400, 4000]
+
+[devices."unit:d41d03e9".bindings]
+DpiToggle = "CycleDpiPresets"

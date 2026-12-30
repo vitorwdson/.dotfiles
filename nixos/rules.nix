@@ -5,7 +5,7 @@
 { config, lib, pkgs, ... }:
 
 {
-  # Moonlander and solaar udev rules
+  # Moonlander udev rules
   services.udev.packages = [ 
     (pkgs.writeTextFile {
       name = "50-zsa.rules";
@@ -36,5 +36,20 @@
       destination = "/etc/udev/rules.d/50-zsa.rules";
     })
   ];
-  hardware.logitech.wireless.enable = true;
+
+  # Logitech HID++ manager (MX Vertical). The module only installs the
+  # package and udev rules. The package ships its user unit under
+  # share/systemd/user, which systemd.packages doesn't read, so the agent's
+  # unit is defined here (mirrors the packaged one).
+  programs.openlogi.enable = true;
+  systemd.user.services.openlogi-agent = {
+    description = "OpenLogi background agent (Logitech HID++ device control)";
+    after = [ "graphical-session.target" ];
+    wantedBy = [ "graphical-session.target" ];
+    serviceConfig = {
+      ExecStart = "${config.programs.openlogi.package}/bin/openlogi-agent";
+      Restart = "on-failure";
+      RestartSec = 5;
+    };
+  };
 }

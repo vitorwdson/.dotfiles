@@ -17,7 +17,6 @@ in
 		htop
 		btop
 		man-db
-		solaar
 		unzip
 		vlc
 		wireplumber

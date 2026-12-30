@@ -11,7 +11,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("swaync")
     hl.exec_cmd("pypr")
-    hl.exec_cmd("solaar --window=hide")
     hl.exec_cmd("hyprctl setcursor breeze_cursors 24")
 
     hl.exec_cmd("firefox", { workspace = "1 silent" })

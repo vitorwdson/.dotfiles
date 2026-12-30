@@ -1,0 +1,5 @@
+# OpenLogi also writes config.toml.backup.N, a .lock sidecar and other state
+# here; only the config itself is tracked.
+*
+!.gitignore
+!config.toml
