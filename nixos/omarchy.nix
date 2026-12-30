@@ -122,6 +122,15 @@ in
     ffmpeg # theme background video support
   ];
 
+  # Qt theming through qt6ct (Hyprland sets QT_QPA_PLATFORMTHEME=qt6ct in
+  # config/hypr/conf/environment.lua). The module installs qt5ct + qt6ct and,
+  # more importantly, puts the profile's qt-5/qt-6 plugin dirs on
+  # QT_PLUGIN_PATH so Qt apps can load the platform theme plugin at all.
+  # qt6ct.conf + palette are generated per omarchy theme by
+  # config/omarchy/hooks/theme-set and config/themed/qt6ct-colors.conf.tpl.
+  qt.enable = true;
+  qt.platformTheme = "qt5ct";
+
   xdg.portal.enable = true;
 
   # ddcutil needs /dev/i2c-* access

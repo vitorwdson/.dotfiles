@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+
+# Omarchy theme-set hook: omarchy-theme-set runs this (via omarchy-hook) after
+# the new theme is in place. $1 is the theme name.
+#
+# Qt theming: point qt6ct (QT_QPA_PLATFORMTHEME=qt6ct, see
+# config/hypr/conf/environment.lua) at the palette generated from
+# config/themed/qt6ct-colors.conf.tpl and at the theme's icon theme. Only the
+# [Appearance] section is rewritten; other sections (fonts, interface tweaks
+# made in the qt6ct GUI) are kept. qt6ct watches its config directory, so
+# running Qt apps pick the change up live.
+
+theme_dir="$HOME/.local/state/omarchy/current/theme"
+theme_colors="$theme_dir/qt6ct-colors.conf"
+conf_dir="$HOME/.config/qt6ct"
+conf="$conf_dir/qt6ct.conf"
+# Exposed as the "omarchy" scheme in qt6ct's user colors dir, so the qt6ct GUI
+# lists it as selected (and keeps it when settings are saved there).
+colors="$conf_dir/colors/omarchy.conf"
+
+# Same default as omarchy-theme-set-gnome when a theme ships no icons.theme
+icon_theme="Yaru-blue"
+[[ -f $theme_dir/icons.theme ]] && icon_theme=$(<"$theme_dir/icons.theme")
+
+mkdir -p "$conf_dir/colors"
+
+custom_palette=false
+if [[ -f $theme_colors ]]; then
+  ln -sfn "$theme_colors" "$colors"
+  custom_palette=true
+fi
+
+tmp=$(mktemp "$conf_dir/.qt6ct.conf.XXXXXX")
+
+{
+  cat <<EOF
+[Appearance]
+color_scheme_path=$colors
+custom_palette=$custom_palette
+icon_theme=$icon_theme
+standard_dialogs=default
+style=Fusion
+EOF
+
+  # Keep every section except [Appearance] from the existing config. The blank
+  # line before the next header belongs to the skipped section, so re-running
+  # doesn't pile up empty lines.
+  if [[ -f $conf ]]; then
+    rest=$(awk '/^\[/ { skip = /^\[Appearance\]/ } !skip' "$conf")
+    [[ -n ${rest//[[:space:]]/} ]] && printf '\n%s\n' "$rest"
+  fi
+} >"$tmp"
+
+mv "$tmp" "$conf"
