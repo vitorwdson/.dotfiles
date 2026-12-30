@@ -16,6 +16,9 @@ hl.on("hyprland.start", function()
 
     hl.exec_cmd("firefox", { workspace = "1 silent" })
     hl.exec_cmd("kitty --session ~/.config/kitty/startup.conf", { workspace = "2 silent" })
-    hl.exec_cmd("vesktop", { workspace = "3 silent" })
+    -- Chat apps share a tabbed group on workspace 3 (conf/rules.lua). Each one
+    -- only starts where it's installed (whatsapp-lite is per machine).
+    hl.exec_cmd("command -v vesktop >/dev/null && exec vesktop", { workspace = "3 silent" })
+    hl.exec_cmd("command -v whatsapp-lite >/dev/null && exec whatsapp-lite", { workspace = "3 silent" })
     hl.exec_cmd("spotify", { workspace = "4 silent" })
 end)

@@ -29,6 +29,7 @@ in
 		fd
 		ncdu
 		spotify
+		vesktop # Discord; autostarted on workspace 3 (config/hypr/conf/environment.lua)
 		pamixer
 		libreoffice-qt
 		chromium

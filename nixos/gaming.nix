@@ -32,7 +32,6 @@
 
       sunshine
       discord
-      vesktop
       corectrl
       amdgpu_top
       godot

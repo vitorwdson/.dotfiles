@@ -5,9 +5,14 @@ hl.window_rule({ match = { class = "^(kitty)$" },   opacity = "0.9 0.9" })
 hl.window_rule({ match = { class = "^(vesktop)$" }, opacity = "0.9 0.9" })
 hl.window_rule({ match = { class = "^(element)$" }, opacity = "0.9 0.9" })
 
-hl.window_rule({ match = { class = "^(discord)$" }, workspace = "3" })
-hl.window_rule({ match = { class = "^(vesktop)$" }, workspace = "3" })
-hl.window_rule({ match = { class = "^(WebCord)$" }, workspace = "3" })
+-- Chat apps open on workspace 3 as one tabbed group. "lock" keeps other
+-- windows opened there from being auto-grouped in; "invade" lets the next
+-- chat app join the locked group anyway.
+hl.window_rule({
+    match = { class = "^(vesktop|discord|WebCord|whatsapp-lite)$" },
+    workspace = "3",
+    group = "set lock invade",
+})
 hl.window_rule({ match = { class = "^(Spotify)$" }, workspace = "4" })
 hl.window_rule({ match = { title = "(Spotify)" },   workspace = "4" })
 hl.window_rule({ match = { title = "(DBeaver)|(Dbeaver)" }, workspace = "6" })
