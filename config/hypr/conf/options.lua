@@ -49,5 +49,12 @@ hl.config({
 
     animations = { enabled = true },
     dwindle = { preserve_split = true },
-    binds = { allow_workspace_cycles = true },
+    binds = {
+        allow_workspace_cycles = true,
+        -- Group keybinds may add windows to locked groups (e.g. the chat group
+        -- from conf/rules.lua); automatic grouping still respects the lock.
+        ignore_group_lock = true,
+    },
+    -- Hide the tab bar of one-window groups (a lone chat app on workspace 3)
+    group = { groupbar = { disable_when_only = true } },
 })

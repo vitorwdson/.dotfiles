@@ -36,6 +36,28 @@ hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "r" }))
 hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "u" }))
 hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "d" }))
 
+------------------------- GROUPS (tabs) --------------------
+-- Ported from omarchy's bindings/tiling.lua (skipped, see LAPTOP below), with
+-- vim keys instead of arrows to match the focus binds.
+hl.bind(mainMod .. " + G", hl.dsp.group.toggle())
+hl.bind(mainMod .. " + ALT + G", hl.dsp.window.move({ out_of_group = true }))
+
+-- Move the active window into the group in that direction
+hl.bind(mainMod .. " + ALT + h", hl.dsp.window.move({ into_group = "l" }))
+hl.bind(mainMod .. " + ALT + l", hl.dsp.window.move({ into_group = "r" }))
+hl.bind(mainMod .. " + ALT + k", hl.dsp.window.move({ into_group = "u" }))
+hl.bind(mainMod .. " + ALT + j", hl.dsp.window.move({ into_group = "d" }))
+
+-- Switch tabs
+hl.bind(mainMod .. " + ALT + TAB",         hl.dsp.group.next())
+hl.bind(mainMod .. " + ALT + SHIFT + TAB", hl.dsp.group.prev())
+hl.bind(mainMod .. " + ALT + mouse_down",  hl.dsp.group.next())
+hl.bind(mainMod .. " + ALT + mouse_up",    hl.dsp.group.prev())
+for index = 1, 5 do
+    -- code:10..14 are the number-row keys 1..5 on any layout
+    hl.bind(mainMod .. " + ALT + code:" .. tostring(index + 9), hl.dsp.group.active({ index = index }))
+end
+
 ------------------------- WORKSPACES -----------------------
 -- Switch workspaces
 for i = 1, 10 do
