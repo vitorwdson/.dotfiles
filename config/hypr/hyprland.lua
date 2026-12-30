@@ -5,8 +5,16 @@
 -- stop the others from loading.
 
 ------------------------- MONITORS -------------------------
--- Desktop LG monitor: force its 75 Hz mode (matched by name, not port)
-hl.monitor({ output = "desc:LG Electronics LG FULL HD", mode = "1920x1080@75", position = "auto", scale = 1 })
+-- LG monitor at 75 Hz (matched by name, not port). Uses the exact 75 Hz timing
+-- from the monitor's EDID as a modeline: some GPUs (e.g. the laptop's Intel
+-- HDMI port) drop the 174.5 MHz mode from the list, and Hyprland's own 75 Hz
+-- fallback timing is "out of range" for this monitor.
+hl.monitor({
+    output = "desc:LG Electronics LG FULL HD",
+    mode = "modeline 174.5 1920 1968 2000 2080 1080 1083 1088 1119 +hsync +vsync",
+    position = "auto",
+    scale = 1,
+})
 -- Anything else (laptop panel, external monitors): native mode
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
