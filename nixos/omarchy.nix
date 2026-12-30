@@ -145,4 +145,8 @@ in
   # Bar bluetooth widget + omarchy-bluetooth-* (bluez)
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
+  # Pairing agent. Without one, bluetoothd rejects passkey confirmations
+  # ("No agent available for request type 2") and devices never pair.
+  # blueman-applet starts through XDG autostart (uwsm), like nm-applet.
+  services.blueman.enable = true;
 }
